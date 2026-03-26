@@ -1,0 +1,243 @@
+/* Rechnung PDF Styles */
+@page {
+    size: A4;
+    margin: 20mm;
+    
+    @bottom-left {
+        content: "Seite " counter(page) " von " counter(pages);
+        font-size: 9pt;
+        color: #666;
+    }
+    
+    @bottom-right {
+        content: "Generiert am " string(date);
+        font-size: 9pt;
+        color: #666;
+    }
+}
+
+body {
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #2c3e50;
+}
+
+.company-info {
+    flex: 1;
+}
+
+.company-name {
+    font-size: 24pt;
+    font-weight: bold;
+    color: #2c3e50;
+    margin: 0 0 5px 0;
+}
+
+.company-details {
+    font-size: 9pt;
+    color: #666;
+    line-height: 1.4;
+}
+
+.invoice-info {
+    text-align: right;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+    border-left: 4px solid #3498db;
+}
+
+.invoice-title {
+    font-size: 18pt;
+    font-weight: bold;
+    color: #2c3e50;
+    margin: 0 0 10px 0;
+}
+
+.invoice-meta {
+    font-size: 10pt;
+}
+
+/* Address Sections */
+.addresses {
+    display: flex;
+    justify-content: space-between;
+    margin: 30px 0;
+    gap: 40px;
+}
+
+.address-box {
+    flex: 1;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 5px;
+}
+
+.address-label {
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    font-size: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.address-content {
+    font-size: 10pt;
+    line-height: 1.6;
+}
+
+/* Items Table */
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 30px 0;
+    font-size: 10pt;
+}
+
+.items-table th {
+    background: #2c3e50;
+    color: white;
+    text-align: left;
+    padding: 12px 8px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 9pt;
+}
+
+.items-table td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #eee;
+}
+
+.items-table tr:hover {
+    background: #f8f9fa;
+}
+
+.items-table .description {
+    width: 50%;
+}
+
+.items-table .quantity,
+.items-table .unit,
+.items-table .price,
+.items-table .total {
+    width: 12%;
+    text-align: right;
+}
+
+.items-table .tax {
+    width: 8%;
+    text-align: center;
+}
+
+/* Totals */
+.totals {
+    margin-left: auto;
+    width: 300px;
+    font-size: 10pt;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.total-row:last-child {
+    border-bottom: 2px solid #2c3e50;
+    font-weight: bold;
+    font-size: 11pt;
+}
+
+.total-label {
+    font-weight: bold;
+}
+
+.total-value {
+    text-align: right;
+    min-width: 100px;
+}
+
+/* Notes & Footer */
+.notes {
+    margin-top: 40px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    font-size: 9pt;
+    line-height: 1.6;
+}
+
+.notes-label {
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 8px;
+}
+
+.payment-info {
+    margin-top: 30px;
+    padding: 15px;
+    background: #e8f4fc;
+    border-radius: 5px;
+    font-size: 9pt;
+}
+
+.payment-label {
+    font-weight: bold;
+    color: #2980b9;
+    margin-bottom: 8px;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    font-size: 8pt;
+    color: #666;
+    text-align: center;
+}
+
+/* Utility Classes */
+.text-right {
+    text-align: right;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-bold {
+    font-weight: bold;
+}
+
+.bg-highlight {
+    background: #fff8e1;
+}
+
+/* Print-specific styles */
+@media print {
+    .no-print {
+        display: none;
+    }
+    
+    body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

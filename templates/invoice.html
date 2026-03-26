@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rechnung {{ invoice.number }}</title>
+    <link rel="stylesheet" href="invoice.css">
+    <style>
+        /* Inline styles for critical rendering */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with company info and invoice details -->
+    <div class="header">
+        <div class="company-info">
+            <h1 class="company-name">{{ seller.name }}</h1>
+            <div class="company-details">
+                {{ seller.address }}<br>
+                {{ seller.city }}<br>
+                Tel: {{ seller.phone }} | Email: {{ seller.email }}<br>
+                Steuernummer: {{ seller.tax_id }}
+            </div>
+        </div>
+        
+        <div class="invoice-info">
+            <h2 class="invoice-title">RECHNUNG</h2>
+            <div class="invoice-meta">
+                <strong>Rechnungsnummer:</strong> {{ invoice.number }}<br>
+                <strong>Rechnungsdatum:</strong> {{ invoice.date }}<br>
+                <strong>Fälligkeitsdatum:</strong> {{ invoice.due_date }}<br>
+                <strong>Seite:</strong> <span class="page-number"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Address sections -->
+    <div class="addresses">
+        <div class="address-box">
+            <div class="address-label">Rechnungssteller</div>
+            <div class="address-content">
+                <strong>{{ seller.name }}</strong><br>
+                {{ seller.address }}<br>
+                {{ seller.city }}<br>
+                {{ seller.email }}<br>
+                {{ seller.phone }}
+            </div>
+        </div>
+        
+        <div class="address-box">
+            <div class="address-label">Rechnungsempfänger</div>
+            <div class="address-content">
+                <strong>{{ customer.name }}</strong><br>
+                {{ customer.address }}<br>
+                {{ customer.city }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Items table -->
+    <table class="items-table">
+        <thead>
+            <tr>
+                <th class="description">Beschreibung</th>
+                <th class="quantity">Menge</th>
+                <th class="unit">Einheit</th>
+                <th class="price">Einzelpreis (€)</th>
+                <th class="tax">MwSt (%)</th>
+                <th class="total">Gesamt (€)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td class="description">{{ item.description }}</td>
+                <td class="quantity">{{ item.quantity }}</td>
+                <td class="unit">{{ item.unit }}</td>
+                <td class="price">{{ "%.2f"|format(item.price) }}</td>
+                <td class="tax">{{ item.tax_rate }}%</td>
+                <td class="total">{{ "%.2f"|format(item.quantity * item.price) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Totals calculation -->
+    <div class="totals">
+        {% set net_total = items|sum(attribute='quantity') * items|sum(attribute='price') %}
+        {% set tax_amount = items|sum(attribute='quantity') * items|sum(attribute='price') * 0.19 %}
+        {% set gross_total = net_total + tax_amount %}
+        
+        <div class="total-row">
+            <span class="total-label">Nettobetrag:</span>
+            <span class="total-value">{{ "%.2f"|format(net_total) }} €</span>
+        </div>
+        <div class="total-row">
+            <span class="total-label">MwSt (19%):</span>
+            <span class="total-value">{{ "%.2f"|format(tax_amount) }} €</span>
+        </div>
+        <div class="total-row">
+            <span class="total-label">Rechnungsbetrag:</span>
+            <span class="total-value">{{ "%.2f"|format(gross_total) }} €</span>
+        </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="notes">
+        <div class="notes-label">Bemerkungen:</div>
+        {{ notes|replace('\n', '<br>')|safe }}
+    </div>
+
+    <!-- Payment information -->
+    <div class="payment-info">
+        <div class="payment-label">Zahlungsinformationen:</div>
+        Bitte überweisen Sie den Rechnungsbetrag innerhalb von 30 Tagen auf folgendes Konto:<br>
+        <strong>Empfänger:</strong> {{ seller.name }}<br>
+        <strong>IBAN:</strong> {{ seller.iban }}<br>
+        <strong>BIC:</strong> {{ seller.bic }}<br>
+        <strong>Verwendungszweck:</strong> {{ invoice.number }}
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        Diese Rechnung wurde maschinell erstellt und ist ohne Unterschrift gültig.<br>
+        {{ seller.name }} | {{ seller.address }} | {{ seller.city }} | USt-IdNr: {{ seller.tax_id }}
+    </div>
+
+    <!-- Hidden date for PDF footer -->
+    <div style="display: none;">
+        <span class="date-string">{{ invoice.date }}</span>
+    </div>
+</body>
+</html>

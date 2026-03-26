@@ -1,0 +1,46 @@
+{
+  "invoice": {
+    "number": "INV-2026-001",
+    "date": "2026-03-26",
+    "due_date": "2026-04-26"
+  },
+  "seller": {
+    "name": "Musterfirma GmbH",
+    "address": "Musterstraße 123",
+    "city": "10115 Berlin",
+    "email": "rechnung@musterfirma.de",
+    "phone": "+49 30 12345678",
+    "tax_id": "DE123456789",
+    "iban": "DE89 3704 0044 0532 0130 00",
+    "bic": "COBADEFFXXX"
+  },
+  "customer": {
+    "name": "Erik Mustermann",
+    "address": "Kundenstraße 456",
+    "city": "80331 München"
+  },
+  "items": [
+    {
+      "description": "Webentwicklung - Homepage Redesign",
+      "quantity": 10,
+      "unit": "Stunden",
+      "price": 85.00,
+      "tax_rate": 19
+    },
+    {
+      "description": "Hosting & Wartung (März 2026)",
+      "quantity": 1,
+      "unit": "Monat",
+      "price": 49.90,
+      "tax_rate": 19
+    },
+    {
+      "description": "Domain-Registrierung example.de",
+      "quantity": 1,
+      "unit": "Jahr",
+      "price": 12.99,
+      "tax_rate": 19
+    }
+  ],
+  "notes": "Zahlung innerhalb von 30 Tagen ohne Abzug.\nVielen Dank für Ihren Auftrag!"
+}
